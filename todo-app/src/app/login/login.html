@@ -1,0 +1,51 @@
+<main class="login-page">
+  <section class="login-side" aria-labelledby="login-title">
+    <div class="login-panel">
+      <h1 id="login-title">Log in</h1>
+
+      <form aria-label="Log in" (submit)="$event.preventDefault()">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <div class="message-area" role="status">Error message area</div>
+
+        <button type="button">Log in</button>
+      </form>
+
+      <p class="register-copy">
+        Need an account? <span class="register-text">Register</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="features-side" aria-labelledby="features-title">
+    <h2 id="features-title">Get it <span class="script-word">Done</span></h2>
+
+    <ul class="feature-list">
+      <li>
+        <span class="feature-check" aria-hidden="true"></span>
+        <span><b>Lightweight and simple</b></span>
+      </li>
+      <li>
+        <span class="feature-check" aria-hidden="true"></span>
+        <span><b>Break down tasks into subtasks</b></span>
+      </li>
+      <li>
+        <span class="feature-check" aria-hidden="true"></span>
+        <span><b>Ad-free</b></span>
+      </li>
+    </ul>
+  </section>
+</main>
