@@ -13,6 +13,7 @@ import com.revature.repos.TaskRepository;
 import com.revature.repos.UserRepository;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
@@ -45,5 +46,23 @@ public class TaskController {
         User user = users.findById(userID).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         return todos.save(new Task(body.getTitle(), body.getDescription(), false, user));
+    }
+
+    @PostMapping("/complete")
+    public Task completeTodo(@RequestAttribute("taskId") long taskID, @RequestBody NewTask body) {
+        if(body.getTitle()== null || body.getTitle().isBlank() || body.getDescription() == null || body.getDescription().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
+
+        Task task = todos.findById(taskID).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        task.setCompleted(true);
+        return todos.save(task);
+    }
+
+    @DeleteMapping
+    public void deleteTodo(@RequestAttribute("taskId") long taskID) {
+        Task task = todos.findById(taskID).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        todos.delete(task);
     }
 }
