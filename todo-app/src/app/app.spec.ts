@@ -23,6 +23,6 @@ describe('App', () => {
   it('should show the login page at the root URL', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/', Login);
-    expect(harness.routeNativeElement?.textContent).toContain('login works!');
+    expect(harness.routeNativeElement?.querySelector('#login-title')?.textContent).toContain('Log in');
   });
 });

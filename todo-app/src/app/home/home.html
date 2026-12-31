@@ -1,0 +1,122 @@
+<main class="todo-page">
+  <header class="page-header">
+    <h1>My Todos</h1>
+    <button class="logout-button" type="button" routerLink="/">Log Out</button>
+  </header>
+
+  <form class="new-todo-form" (ngSubmit)="addTodo()">
+    <input
+      [(ngModel)]="newTodoTitle"
+      name="newTodoTitle"
+      type="text"
+      placeholder="add new item to your to-do list"
+      aria-label="New to-do item"
+      required
+    />
+    <button type="submit">Add</button>
+  </form>
+
+  <section class="todo-list" aria-label="To-do list">
+    @for (todo of todos; track todo.id) {
+      <article class="todo-card">
+        <div class="todo-row">
+          <input
+            class="todo-checkbox"
+            type="checkbox"
+            [(ngModel)]="todo.completed"
+            [name]="'todo-' + todo.id"
+            [attr.aria-label]="'Mark ' + todo.title + ' complete'"
+          />
+
+          @if (todo.editing) {
+            <input
+              class="edit-input"
+              [(ngModel)]="todo.draftTitle"
+              [name]="'edit-todo-' + todo.id"
+              [attr.aria-label]="'Edit ' + todo.title"
+              (keyup.enter)="saveTodo(todo)"
+              (keyup.escape)="cancelTodoEdit(todo)"
+            />
+            <button class="save-button" type="button" (click)="saveTodo(todo)">Save</button>
+            <button class="cancel-button" type="button" (click)="cancelTodoEdit(todo)">Cancel</button>
+          } @else {
+            <span class="todo-title" [class.completed]="todo.completed">{{ todo.title }}</span>
+            <button
+              class="icon-button edit-button"
+              type="button"
+              [attr.aria-label]="'Edit ' + todo.title"
+              (click)="editTodo(todo)"
+            >✎</button>
+            <button
+              class="icon-button delete-button"
+              type="button"
+              [attr.aria-label]="'Delete ' + todo.title"
+              (click)="removeTodo(todo.id)"
+            >X</button>
+          }
+        </div>
+
+        @for (subtask of todo.subtasks; track subtask.id) {
+          <div class="todo-row subtask-row">
+            <input
+              class="todo-checkbox"
+              type="checkbox"
+              [(ngModel)]="subtask.completed"
+              [name]="'subtask-' + subtask.id"
+              [attr.aria-label]="'Mark ' + subtask.title + ' complete'"
+            />
+
+            @if (subtask.editing) {
+              <input
+                class="edit-input"
+                [(ngModel)]="subtask.draftTitle"
+                [name]="'edit-subtask-' + subtask.id"
+                [attr.aria-label]="'Edit ' + subtask.title"
+                (keyup.enter)="saveSubtask(subtask)"
+                (keyup.escape)="cancelSubtaskEdit(subtask)"
+              />
+              <button class="save-button" type="button" (click)="saveSubtask(subtask)">Save</button>
+              <button class="cancel-button" type="button" (click)="cancelSubtaskEdit(subtask)">Cancel</button>
+            } @else {
+              <span class="todo-title" [class.completed]="subtask.completed">{{ subtask.title }}</span>
+              <button
+                class="icon-button edit-button"
+                type="button"
+                [attr.aria-label]="'Edit ' + subtask.title"
+                (click)="editSubtask(subtask)"
+              >✎</button>
+              <button
+                class="icon-button delete-button"
+                type="button"
+                [attr.aria-label]="'Delete ' + subtask.title"
+                (click)="removeSubtask(todo, subtask.id)"
+              >X</button>
+            }
+          </div>
+        }
+
+        @if (todo.addingSubtask) {
+          <form class="subtask-form" (ngSubmit)="addSubtask(todo)">
+            <input
+              [(ngModel)]="todo.newSubtaskTitle"
+              [name]="'new-subtask-' + todo.id"
+              type="text"
+              placeholder="add a subtask"
+              [attr.aria-label]="'New subtask for ' + todo.title"
+              required
+            />
+            <button class="save-button" type="submit">Add</button>
+            <button class="cancel-button" type="button" (click)="todo.addingSubtask = false">Cancel</button>
+          </form>
+        } @else {
+          <button class="add-subtask-button" type="button" (click)="todo.addingSubtask = true">
+            <span class="plus-icon" aria-hidden="true">+</span>
+            <span>Add new subtask</span>
+          </button>
+        }
+      </article>
+    } @empty {
+      <p class="empty-state">No to-do items yet. Add one above to get started.</p>
+    }
+  </section>
+</main>
